@@ -13,7 +13,10 @@ import logging
 import os
 import urllib.parse
 import urllib.request
-from typing import Any
+from collections.abc import Callable
+from dataclasses import dataclass
+from datetime import date, datetime
+from typing import Any, Literal
 
 from app.helpers import utc_after, utc_now
 
@@ -105,3 +108,78 @@ def list_upcoming_events(conn: Any, *, hours_ahead: int = 24, max_results: int =
             }
         )
     return events
+
+
+@dataclass(frozen=True)
+class PrimaryEvent:
+    id: str
+    summary: str
+    start: str
+    end: str
+    all_day: bool
+
+
+@dataclass(frozen=True)
+class PrimaryCalendarResult:
+    status: Literal["ok", "not_connected", "provider_error", "scope_denied"]
+    events: tuple[PrimaryEvent, ...] = ()
+    has_more: bool = False
+
+
+def _primary_event(value: Any) -> PrimaryEvent:
+    if not isinstance(value, dict) or not isinstance(value.get("id"), str) or not value["id"]:
+        raise ValueError("invalid event identity")
+    start, end = value.get("start"), value.get("end")
+    if not isinstance(start, dict) or not isinstance(end, dict):
+        raise ValueError("invalid event dates")
+    timed = "dateTime" in start or "dateTime" in end
+    field = "dateTime" if timed else "date"
+    first, last = start.get(field), end.get(field)
+    if not isinstance(first, str) or not isinstance(last, str):
+        raise ValueError("invalid event dates")
+    if timed:
+        opened, closed = datetime.fromisoformat(first), datetime.fromisoformat(last)
+        if opened.utcoffset() is None or closed.utcoffset() is None or closed < opened:
+            raise ValueError("invalid timed event range")
+    elif date.fromisoformat(last) <= date.fromisoformat(first):
+        raise ValueError("invalid all-day event range")
+    summary = value.get("summary")
+    return PrimaryEvent(value["id"], summary if isinstance(summary, str) else "", first, last, not timed)
+
+
+def read_primary_events(
+    *,
+    fetch: Callable[[urllib.request.Request], Any] | None,
+    start: datetime,
+    end: datetime,
+    max_results: int = 10,
+) -> PrimaryCalendarResult:
+    """Narrow read seam, not used by the live application.
+
+    None means the caller has no bound connection. The caller-provided
+    transport is the only I/O boundary. The seam neither looks up credentials
+    nor authorizes, connects, refreshes, logs, paginates or sends on its own.
+    """
+    if start.utcoffset() is None or end.utcoffset() is None or end <= start:
+        raise ValueError("invalid date window")
+    if type(max_results) is not int or not 1 <= max_results <= 50:
+        raise ValueError("max_results must be between 1 and 50")
+    if fetch is None:
+        return PrimaryCalendarResult("not_connected")
+    query = urllib.parse.urlencode({
+        "timeMin": start.isoformat(), "timeMax": end.isoformat(),
+        "singleEvents": "true", "orderBy": "startTime", "maxResults": max_results,
+        "fields": "items(id,summary,start,end),nextPageToken",
+    })
+    req = urllib.request.Request(f"{CALENDAR_EVENTS_URL}?{query}", method="GET")
+    try:
+        payload = fetch(req)
+        if not isinstance(payload, dict) or "error" in payload:
+            return PrimaryCalendarResult("provider_error")
+        items = payload.get("items", [])
+        if not isinstance(items, list):
+            return PrimaryCalendarResult("provider_error")
+        events = tuple(_primary_event(value) for value in items[:max_results])
+        return PrimaryCalendarResult("ok", events, bool(payload.get("nextPageToken")))
+    except Exception:
+        return PrimaryCalendarResult("provider_error")
