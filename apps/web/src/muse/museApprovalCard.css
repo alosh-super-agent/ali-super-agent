@@ -1,0 +1,29 @@
+.muse-review {
+  box-sizing: border-box;
+  inline-size: min(100%, 34rem);
+  padding: clamp(1rem, 5vw, 1.75rem);
+  border: 1px solid #c5d4cf;
+  border-radius: 1rem;
+  color: #192b28;
+  background: #fff;
+  font: 1rem/1.65 system-ui, sans-serif;
+}
+.muse-review h2 { font-size: 1.5rem; line-height: 1.3; margin: 0 0 .3rem; }
+.muse-review p { margin: 0; }
+.muse-review .muse-review__status { margin-block: 1.15rem .75rem; color: #204638; font-weight: 650; }
+.muse-review .muse-review__preview { padding: .8rem; border-radius: .6rem; background: #eef5f1; overflow-wrap: anywhere; }
+.muse-review form label { display: block; margin-block-end: .25rem; }
+.muse-review textarea { box-sizing: border-box; inline-size: 100%; min-block-size: 5rem; padding: .6rem; font: inherit; resize: vertical; border: 1px solid #56736a; border-radius: .5rem; }
+.muse-review__actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-block-start: 1rem; }
+.muse-review button { min-block-size: 44px; padding: .4rem .65rem; border: 1px solid #56736a; border-radius: .55rem; color: #192b28; background: #fff; font: inherit; cursor: pointer; }
+.muse-review button.muse-review__primary { background: #215d4d; border-color: #215d4d; color: #fff; }
+.muse-review button:disabled { opacity: .55; cursor: default; }
+.muse-review :focus-visible { outline: 3px solid #1c67b1; outline-offset: 2px; }
+@media (max-height: 420px) {
+  .muse-review { padding: .75rem; line-height: 1.45; }
+  .muse-review h2 { font-size: 1.25rem; }
+  .muse-review .muse-review__status { margin-block: .65rem .5rem; }
+  .muse-review .muse-review__preview { padding: .55rem; }
+  .muse-review textarea { min-block-size: 3.75rem; }
+  .muse-review__actions { margin-block-start: .65rem; }
+}

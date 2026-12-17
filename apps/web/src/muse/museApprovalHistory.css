@@ -1,0 +1,18 @@
+.muse-history { box-sizing: border-box; inline-size: min(100%, 40rem); padding: clamp(.8rem, 4vw, 1.5rem); border: 1px solid #c5d4cf; border-radius: 1rem; background: #fff; color: #182b28; font: 1rem/1.55 system-ui, sans-serif; overflow-wrap: anywhere; }
+.muse-history h1, .muse-history h2, .muse-history h3, .muse-history p { margin: 0; }
+.muse-history h1 { font-size: 1.5rem; line-height: 1.25; margin-block-end: .35rem; }
+.muse-history h2 { font-size: 1.2rem; margin-block: 1rem .55rem; }
+.muse-history h3 { font-size: 1rem; }
+.muse-history__views, .muse-history__metadata, .muse-history__filter { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.muse-history__views { margin-block-start: .9rem; }
+.muse-history button, .muse-history select { min-block-size: 44px; padding: .35rem .65rem; border: 1px solid #56736a; border-radius: .5rem; background: #fff; color: inherit; font: inherit; }
+.muse-history button { cursor: pointer; }
+.muse-history button[aria-pressed="true"] { background: #215d4d; color: #fff; }
+.muse-history :focus-visible { outline: 3px solid #1c67b1; outline-offset: 2px; }
+.muse-history .muse-history__count { margin-block: .5rem; }
+.muse-history ul { padding: 0; list-style: none; margin: 0; }
+.muse-history li { padding: .65rem; border: 1px solid #c5d4cf; border-radius: .6rem; margin-block: .5rem; }
+.muse-history .muse-history__metadata { margin-block: .35rem .5rem; font-size: .9rem; }
+.muse-history__badge { padding: .1rem .4rem; border-radius: .3rem; background: #eaf1ee; }
+.muse-history__badge--unconfirmed { background: #f9edc7; color: #493302; }
+.muse-history .muse-history__details { margin-block-start: .45rem; }
