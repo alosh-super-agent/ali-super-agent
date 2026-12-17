@@ -225,7 +225,19 @@ def process_pending_tasks(
     worker_id: str | None = None,
     queue: RedisTaskQueue | None = None,
     model_router: ModelRouter | None = None,
+    fixture_lane: tuple[Path, str] | None = None,
 ) -> int:
+    # Explicit internal opt-in for the SQLite proof. No listener, normal task,
+    # default worker loop, production environment or model call uses this lane.
+    if fixture_lane is not None:
+        local_envs = {"development", "test"}
+        configured = settings.app_env.strip().lower()
+        ambient = os.getenv("APP_ENV", configured).strip().lower()
+        if (os.getenv("MUSE_SYNTHETIC_WORKER_LANE") != "1"
+                or configured not in local_envs or ambient not in local_envs):
+            raise ValueError("The Muse fixture lane is disabled")
+        from worker.muse_task_proof import poll_fixture_lane
+        return poll_fixture_lane(*fixture_lane)
     try:
         router = model_router or (None if model_provider is not None else ModelRouter())
     except Exception as router_exc:
