@@ -17,7 +17,7 @@ SUGGEST_AFTER: dict[str, tuple[str, str]] = {
     "fx.rate": ("Want another amount or currency?", "بدك تحول مبلغ تاني أو عملة تانية؟"),
     "number.words_ar": ("Want the digits in the other shape too?", "بدك الأرقام بالشكل التاني كمان؟"),
     # batch 20 coverage: every target below is verified a real tool or op.
-    "weather.forecast": ("Want the whole 7-day outlook?", "بدك توقع الـ ٧ أيام كامل؟"),
+    "weather.forecast": ("Want the whole 7-day outlook?", "بدك توقع الـ 7 أيام كامل؟"),
     "prayer.times": ("Want the qibla direction too?", "بدك اتجاه القبلة كمان؟"),
     "sun.times": ("Want today's weather too?", "بدك طقس اليوم كمان؟"),
     "holiday.next": ("Want the full year's list?", "بدك قائمة عطل السنة كلها؟"),

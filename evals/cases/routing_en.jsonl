@@ -35,7 +35,7 @@
 {"id": "route-en-nextwd-01", "tier": 1, "lang": "en", "input": "how many days until friday", "expect": {"route": "misc.quick", "args": {"kind": "text"}}}
 {"id": "route-en-age-01", "tier": 1, "lang": "en", "input": "how old am i if i was born in 2004", "expect": {"route": "misc.quick", "args": {"kind": "text"}}}
 {"id": "route-en-bmi-01", "tier": 1, "lang": "en", "input": "bmi 70 kg 175 cm", "expect": {"route": "misc.quick", "args": {"kind": "text"}}}
-{"id": "route-en-tip-01", "tier": 1, "lang": "en", "input": "tip 15% on 40", "expect": {"route": "misc.quick", "args": {"kind": "text"}}}
+{"id": "route-en-tip-01", "tier": 1, "lang": "en", "input": "tip 15% on 40", "expect": {"route": "tip.calc", "args": {"percent": "15", "bill": "40"}}}
 {"id": "route-en-avg-01", "tier": 1, "lang": "en", "input": "average of 10 20 30", "expect": {"route": "misc.quick", "args": {"kind": "text"}}}
 {"id": "route-en-split-01", "tier": 1, "lang": "en", "input": "split 100 between 4", "expect": {"route": "misc.quick", "args": {"kind": "text"}}}
 {"id": "route-en-dur-01", "tier": 1, "lang": "en", "input": "how many seconds in an hour", "expect": {"route": "misc.quick", "args": {"kind": "text"}}}
@@ -44,5 +44,5 @@
 {"id": "route-en-unit-01", "tier": 1, "lang": "en", "input": "convert 5 km to miles", "expect": {"route": "unit.convert", "args": {"value": "5", "from": "km", "to": "mi"}}}
 {"id": "route-en-unit-02", "tier": 1, "lang": "en", "input": "convert 100 f to c", "expect": {"route": "unit.convert", "args": {"value": "100", "from": "f", "to": "c"}}}
 {"id": "route-en-nomatch-02", "tier": 1, "lang": "en", "input": "tell me a long story about dragons", "expect": {"no_route": true}}
-{"id": "route-en-avg-01", "tier": 1, "lang": "en", "input": "what is the average of 10 and 20", "expect": {"route": "misc.quick", "args": {"kind": "text", "arg": "Average = 15"}}}
+{"id": "route-en-avg-02", "tier": 1, "lang": "en", "input": "what is the average of 10 and 20", "expect": {"route": "misc.quick", "args": {"kind": "text", "arg": "Average = 15"}}}
 {"id": "route-en-day-yesterday-01", "tier": 1, "lang": "en", "input": "what day was yesterday", "expect": {"route": "date.weekday", "args": {"date": "yesterday"}}}

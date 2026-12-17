@@ -37,10 +37,17 @@ def caseset_hash() -> str:
 
 def load_cases() -> list[dict]:
     cases = []
+    seen: set[str] = set()
     for f in sorted((EVALS / "cases").glob("*.jsonl")):
-        for line in f.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                cases.append(json.loads(line))
+        for number, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            if not line.strip():
+                continue
+            case = json.loads(line)
+            case_id = case["id"]
+            if case_id in seen:
+                raise ValueError(f"duplicate case id {case_id!r}: {f.name}:{number}")
+            seen.add(case_id)
+            cases.append(case)
     return cases
 
 
@@ -217,7 +224,10 @@ def run_tier3(case: dict) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--strict", action="store_true", help="exit 1 on any failure or regression vs the previous run")
+    ap.add_argument("--report-dir", type=Path, default=EVALS / "reports", help="directory for local reports")
     args = ap.parse_args()
+    reports = args.report_dir
+    reports.mkdir(parents=True, exist_ok=True)
 
     from app import live_tools as lt
     from app import quick_answers as qa
@@ -246,7 +256,7 @@ def main() -> int:
     total = len(results)
 
     prev = None
-    latest_json = EVALS / "reports" / "latest.json"
+    latest_json = reports / "latest.json"
     if latest_json.exists():
         try:
             prev = json.loads(latest_json.read_text(encoding="utf-8"))
@@ -292,8 +302,8 @@ def main() -> int:
 
     report = "\n".join(lines) + "\n"
     stamp = time.strftime("%Y-%m-%d-%H%M", time.gmtime())
-    (EVALS / "reports" / f"{stamp}.md").write_text(report, encoding="utf-8")
-    (EVALS / "reports" / "latest.md").write_text(report, encoding="utf-8")
+    (reports / f"{stamp}.md").write_text(report, encoding="utf-8")
+    (reports / "latest.md").write_text(report, encoding="utf-8")
     latest_json.write_text(json.dumps({"started": started, "version": version, "hash": chash, "results": results}, ensure_ascii=False, indent=1), encoding="utf-8")
 
     print(report)
