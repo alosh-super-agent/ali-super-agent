@@ -27,7 +27,7 @@
 {"id": "contract-weekday-ar-01", "tier": 2, "lang": "ar", "input": "شو يوم اليوم", "mock": "none", "expect": {"output_contains": [], "western_digits": true, "no_raw_error": true}}
 {"id": "contract-time-en-01", "tier": 2, "lang": "en", "input": "what time is it in Dubai", "mock": "none", "expect": {"output_contains": ["Dubai"], "western_digits": true, "no_raw_error": true}}
 {"id": "contract-avg-en-01", "tier": 2, "lang": "en", "input": "average of 10 20 30", "mock": "none", "expect": {"output_contains": ["20"], "western_digits": true, "no_raw_error": true}}
-{"id": "contract-tip-en-01", "tier": 2, "lang": "en", "input": "tip 15% on 40", "mock": "none", "expect": {"output_contains": ["46"], "western_digits": true, "no_raw_error": true}}
+{"id": "contract-tip-en-01", "tier": 2, "lang": "en", "input": "tip 15% on 40", "mock": "none", "expect": {"output_contains": ["46", "tip 15% of 40 = 6; total 46"], "western_digits": true, "no_raw_error": true}}
 {"id": "contract-split-en-01", "tier": 2, "lang": "en", "input": "split 100 between 4", "mock": "none", "expect": {"output_contains": ["25"], "western_digits": true, "no_raw_error": true}}
 {"id": "contract-bmi-en-01", "tier": 2, "lang": "en", "input": "bmi 70 kg 175 cm", "mock": "none", "expect": {"output_contains": ["BMI", "22.9"], "western_digits": true, "no_raw_error": true}}
 {"id": "contract-age-en-01", "tier": 2, "lang": "en", "input": "how old am i if i was born in 2004", "mock": "none", "expect": {"output_contains": ["birthday"], "western_digits": true, "no_raw_error": true}}

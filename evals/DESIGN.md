@@ -54,3 +54,7 @@ LLM-as-judge scoring, hallucination grading against sources, performance benchma
 3. Tier 3 checks + docs (runbook line, INDEX entry, CONTEXT.md "what works" line) + gate wiring.
 
 Counts above are targets; the final per-tier split is whatever honest coverage of the real tools produces - no padding to hit 150.
+
+### Caseset changes
+
+- Version 2: assign a distinct ID to the second English average case, expect the dedicated English tip route and its parsed arguments, and strengthen the independent output contract for the tip and total. The Arabic forecast expectations are unchanged. The runner rejects repeated case IDs before it runs or compares results.
